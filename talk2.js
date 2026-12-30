@@ -311,7 +311,7 @@ const M=(id,k,v)=>{for(const a of K.BY[id].a)a.m=a.m||[k,v||a.n]};M('rule','rule
 for(const t of K.TALKS)if(!t.sp&&!t.first&&!t.a.some(a=>a.m))t.gen=true;
 K.GEN=GEN;K.AGAIN=AGAIN;
 // 出だし1つを、会話1つとして登録する。p=選択肢の束の名前（同じ束なら、最近見た物を後回しにできる）
-const GRP={},reg=(pre,w,list,pool,p)=>{const g=GRP[pre+w]=[];list.forEach((o,i)=>{const id=pre+w+(w?'_':'')+(i+1);K.BY[id]={id,w,p,sp:1,l:o.l,need2:o.need,hot:!!o.need,a:pool};g.push(id)})};
+const GRP={},reg=(pre,w,list,pool,p)=>{const g=GRP[pre+w]=GRP[pre+w]||[],n0=g.length;list.forEach((o,i)=>{const id=pre+w+(w?'_':'')+(n0+i+1);K.BY[id]={id,w,p,sp:1,l:o.l,need2:o.need,hot:!!o.need,a:pool};g.push(id)})};
 for(const w of['shi','uri','kou','jou']){for(const q of[...POOL[w],...OUTP[w]])q.fr=1;K.BY['in2_'+w].a=K.BY['in2_'+w].a.concat(POOL[w]);K.BY['in2_'+w].w=w;K.BY['pre_'+w].w=w;reg('m_',w,OPEN[w],POOL[w],'P'+w);reg('o_',w,OUTL[w],OUTP[w],'O'+w);reg('p_',w,PREL[w],PREP2,'pre')}
 reg('low_','',LOWL,LOWP,'low');GRP.low_.push('low');
 // 噂を聞いた後の返事も増やす
@@ -334,6 +334,6 @@ K.deal=(t,u,r)=>{const m=u.mem,x=K.ctx(u,t.w),k=t.p||t.id,sh=m.sh=m.sh||{},h=sh[
  const g=t.gen&&r()<((m.seen||[]).includes(t.id)?.8:.3),keep=g?2:3,gs=()=>{const q=sh.g=sh.g||[],p=[...GEN.keys()].map(i=>[q.lastIndexOf(i)+r()*4,i]).sort((a,b)=>a[0]-b[0])[0][1];sh.g=q.filter(i=>i!==p).concat(p);return['g'+p]},end=o=>g?o.concat(gs()):o;if(a.length<=keep)return end(a);
  const o=a.map(i=>[h.lastIndexOf(i)<0?-1-r():h.lastIndexOf(i)+r()*3,i]).sort((p,q)=>p[0]-q[0]).slice(0,keep).map(q=>q[1]).sort((p,q)=>p-q);sh[k]=h.filter(i=>!o.includes(i)).concat(o);return end(o)};
 K.fill=(s,m,x)=>s.replace(/\{(\w+)\}/g,(_,k)=>x&&x[k]!=null?x[k]:(m||{})[k]||'あなた');
-K.total=Object.keys(K.BY).length;
+K.kit={Q,L,has,night,redo,D,POOL,OUTP,PREP2,GEN,reg};K.total=Object.keys(K.BY).length;
 if(typeof module!=='undefined')module.exports=K;
 })(typeof window!=='undefined'?window:globalThis);

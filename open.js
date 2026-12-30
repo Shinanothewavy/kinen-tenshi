@@ -1,7 +1,7 @@
 // 始まりの場面：初めての時は出会い(op1〜op3)、2回目からは短い書き出し(r_)が毎回変わる
 // 地の文の2つ目の欄は合図：off=だれもいない fire=火をつける feather=羽が落ちる come=灯りが消えて、ついた時には座っている life=寿命を受け取る
 (function(root){
-const K=root.TALK||require('./talk2.js');
+const K=root.TALK||require('./talk3.js');
 const Q=(n,r,k,need)=>({n,r:[].concat(r),k,need}),G=(n,rs,k,need)=>({n,r:[''],rs:rs.map(x=>[].concat(x)),k,need}),L=(l,need)=>({l,need});
 const add=t=>{K.BY[t.id]={sp:1,...t}};
 add({id:'op1',nx:'op2',l:['n|off|深夜2時。駅裏の喫煙所。……ほかには、だれもいない。','n||ポケットに、新しい箱がひとつ。これで最後にしよう、と思った。たしか、昨日も。','n|fire|火を、つけた。','n|feather|……羽が1枚、落ちてきた。鳥のものにしては、大きい。少し、煙くさい。','n|come|灯りが、ふっと消えた。……ついた時には、向かいの席に、だれかが座っていた。','y|yoyu|「こんばんは。お迎えに、上がりました」'],a:[
