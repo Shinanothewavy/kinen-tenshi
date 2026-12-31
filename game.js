@@ -54,7 +54,7 @@ function line(kind,p=.3){const em=/early|mid|late/.test(kind);
  if(oth()){const a=TEXT.foe[u.who][kind],c=cond(u.who,kind);if(c)return say(c,u.who);if(em&&kind!=='late'&&Math.random()<.22)return duo();if(a&&!(em&&Math.random()<.27)&&!(/soft|red|knot|kind|combo/.test(kind)&&Math.random()<.35))return say(fresh(a),u.who);if(em)return say(fresh(TEXT.side[u.who]))}
  // 親しさと、この1周の選び方で変わるせりふ
  else{const c=cond('yani',kind);if(c)return say(c);const b=TEXT.bond[lv()][kind],l=u&&Math.abs(u.yasa-u.sasoi)>=2&&kind==='early'?TEXT.lean[u.yasa>u.sasoi?'y':'s']:null;if(b&&b.length&&Math.random()<.22+.06*lv())return say(fresh(b));if(l&&Math.random()<.25)return say(fresh(l))}
- const n=u?u.stage:0,R=TEXT.rare.map((x,i)=>({...x,i})).filter(x=>x.x===kind&&(x.n||0)<=n);if(R.length&&Math.random()<p){const f=R.filter(x=>!rec.lines.includes(x.i)),q=f.length?rnd(f):R.find(x=>x.s===fresh(R.map(y=>y.s)))||R[0];if(!rec.lines.includes(q.i)){rec.lines.push(q.i);saveRec()}return say(q.s)}
+ const n=u?u.stage:0,R=TEXT.rare.map((x,i)=>({...x,i})).filter(x=>x.x===kind&&(x.n||0)<=n);if(R.length&&Math.random()<p){const f=R.filter(x=>!rec.lines.includes(x.i)),fo=f.filter(x=>x.o),q=fo.length&&Math.random()<.6?rnd(fo):f.length?rnd(f):R.find(x=>x.s===fresh(R.map(y=>y.s)))||R[0];if(!rec.lines.includes(q.i)){rec.lines.push(q.i);saveRec()}return say(q.s)}
  const a=TEXT[kind];if(a)say(fresh(a))}
 // 段の最初のひとこと：その段の決まり文句 → 2回目からは別の物も
 const first_=()=>{const i=RUN.idx(u),b=TEXT.start[i];if(!b)return say(fresh(TEXT.over));say(heard(b)?fresh([b,...(TEXT.startX[i]||[])]):mark(b))};
